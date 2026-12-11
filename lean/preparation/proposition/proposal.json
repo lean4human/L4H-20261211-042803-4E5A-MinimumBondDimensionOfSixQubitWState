@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A representation of positive integer bond dimension $d$ uses the same pair of complex $d\\times d$ matrices $A_0,A_1$ at all six sites.",
+      "id": "site-independent-matrices",
+      "lean_fragment": "  let represents := fun (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ) =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every word $(i_1,\\ldots,i_6)\\in\\{0,1\\}^6$, the amplitude is the trace of the product in word order.",
+      "id": "ordered-trace-for-every-word",
+      "lean_fragment": "    ∀ w : Fin 6 → Fin 2,\n      Matrix.trace (List.ofFn fun i => A (w i)).prod =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized W-state requires\n\n$$\n\\operatorname{Tr}(A_{i_1}\\cdots A_{i_6})=\n\\begin{cases}\n1/\\sqrt{6}, & \\text{if } \\sum_{j=1}^{6}i_j=1,\\\\\n0, & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "normalized-amplitudes",
+      "lean_fragment": "        if (Finset.univ.sum fun i => (w i).val) = 1 then\n          ((1 / Real.sqrt 6 : ℝ) : ℂ)\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does such a representation exist with bond dimension four",
+      "id": "dimension-four-attainment",
+      "lean_fragment": "  (∃ A : Fin 2 → Matrix (Fin 4) (Fin 4) ℂ, represents 4 A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does every such representation have bond dimension at least four?",
+      "id": "universal-lower-bound",
+      "lean_fragment": "    (∀ (d : ℕ), 0 < d →\n      ∀ A : Fin 2 → Matrix (Fin d) (Fin d) ℂ, represents d A → 4 ≤ d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a0f2f7c9ab05b921113cb10cd971f2bd013ac619",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes six sites, specifies the amplitude of each binary word and requires both attainment at size four and a lower bound of four.",
+      "credit": "Petr Klimov, Richik Sengupta and Jacob Biamonte explicitly pose the six-qubit equality in the last sentence of Problem Four. Their Theorem One gives a representation of bond dimension four.",
+      "motivation": "Determine whether two complex matrices of size three can reproduce all sixty-four amplitudes of the normalized six-qubit W-state through a periodic trace representation.",
+      "statement": "Let $d(6)$ be the minimum bond dimension among translation-invariant matrix product state representations of the normalized six-qubit W-state with periodic boundary conditions. Is $d(6)=4$? Equivalently, does such a representation exist with bond dimension four, and does every such representation have bond dimension at least four?",
+      "title": "Minimum periodic bond dimension of the six-qubit W-state"
+    },
+    "zh": {
+      "contribution": "形式化命题固定六个格点，写明每个二进制字的振幅，并分别要求四维可达和所有可行键维数至少为四。",
+      "credit": "Petr Klimov、Richik Sengupta 与 Jacob Biamonte 在问题四末句明确提出六比特等式，并在定理一给出键维数为四的表示。",
+      "motivation": "判定一对三阶复方阵能否通过周期边界下的迹公式给出归一化六比特 W 态的全部六十四个振幅。",
+      "statement": "设 $d(6)$ 为归一化的六比特 W 态在周期边界条件下的平移不变矩阵乘积态表示的最小键维数。是否有 $d(6)=4$？等价地，是否存在键维数为四的这种表示，并且每个这种表示的键维数都至少为四？",
+      "title": "六比特 W 态在周期边界条件下的最小键维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042803-4E5A-MinimumBondDimensionOfSixQubitWState",
+  "review_scope": {
+    "boundary_cases": "Weight one gives the nonzero normalized amplitude. Every other weight gives zero. Positive dimensions below four are included in the lower bound.",
+    "correspondence": {
+      "conclusion": "There is a representing pair at size four, and every representing pair at any positive size has size at least four.",
+      "correspondence": "The Lean predicate evaluates the trace on every binary word using the same ordered list of six matrices. Its two conjuncts express attainment and the lower bound.",
+      "definitions": "Definitions Two through Five identify the periodic trace representation, the normalized W-state, its required amplitudes and the least representing size.",
+      "hypotheses": "Fix six sites and use one pair of unrestricted complex square matrices at all sites. The matrix size ranges over positive integers.",
+      "reviewer": "site-review-uYXb4XV2RagfwHIgy_wTyKZlWEj19AVUR8yy1PvT-Uc",
+      "scope": "The scope is the expressly posed six-qubit subquestion. The same paragraph asks a separate universal question about the minimum at all orders.",
+      "source_statement": "Section Four, page seventeen, the final sentence of Problem Four asks whether the minimum bond dimension at six qubits equals four."
+    },
+    "dependencies": "The trace and finite sum are Mathlib operations. The source uses Definitions Two through Five, Equations Five, Seven and Eight, and Theorem One for the upper bound.",
+    "domains": "The variables range over positive bond dimensions, pairs of square matrices with complex entries and binary words of length six.",
+    "nonvacuity": "The existence conjunct requires an actual pair at size four. Six words have nonzero required amplitude, and Theorem One gives attainment.",
+    "preparer": "site-publication-a0f2f7c9ab05b921113cb10cd971f2bd013ac619",
+    "reviewer": "site-review-uYXb4XV2RagfwHIgy_wTyKZlWEj19AVUR8yy1PvT-Uc",
+    "source_sha256": "b63518f7c8f341a2d6b2cd5233bffe8917fa9b372a0728589b04b0b40c7dfa86",
+    "target_digest": "b2790189df7ab56feaf0b528fe59bff66dfdba00fb08992116565ecd62d45977"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Klimov",
+      "Richik Sengupta",
+      "Jacob Biamonte"
+    ],
+    "locator": "Section Four, page seventeen, the final sentence of Problem Four, following Table Two.",
+    "path": "README.md",
+    "prior_credit": "Klimov, Sengupta and Biamonte give a bond-dimension-four representation in Theorem One. Their Table Two reports three or four as the possible minimum for the six-qubit W-state.",
+    "revision": "a0f2f7c9ab05b921113cb10cd971f2bd013ac619",
+    "sha256": "b63518f7c8f341a2d6b2cd5233bffe8917fa9b372a0728589b04b0b40c7dfa86"
+  },
+  "source_digest": "b63518f7c8f341a2d6b2cd5233bffe8917fa9b372a0728589b04b0b40c7dfa86",
+  "sources": {
+    "README.md": {
+      "sha256": "b63518f7c8f341a2d6b2cd5233bffe8917fa9b372a0728589b04b0b40c7dfa86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let represents := fun (d : ℕ) (A : Fin 2 → Matrix (Fin d) (Fin d) ℂ) =>\n    ∀ w : Fin 6 → Fin 2,\n      Matrix.trace (List.ofFn fun i => A (w i)).prod =\n        if (Finset.univ.sum fun i => (w i).val) = 1 then\n          ((1 / Real.sqrt 6 : ℝ) : ℂ)\n        else 0\n  (∃ A : Fin 2 → Matrix (Fin 4) (Fin 4) ℂ, represents 4 A) ∧\n    (∀ (d : ℕ), 0 < d →\n      ∀ A : Fin 2 → Matrix (Fin d) (Fin d) ℂ, represents d A → 4 ≤ d)\n",
+    "state": "preparing",
+    "target_digest": "b2790189df7ab56feaf0b528fe59bff66dfdba00fb08992116565ecd62d45977"
+  },
+  "target_id": "proposition"
+}

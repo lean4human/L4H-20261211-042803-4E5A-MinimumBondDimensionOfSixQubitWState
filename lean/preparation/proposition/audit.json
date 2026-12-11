@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimensions one, two and three belong to the quantified domain. Dimension zero is outside the positive bond dimensions.",
+      "clause": "site-independent-matrices",
+      "conclusion": "The same pair supplies the site-independent matrices for the periodic representation of Definition Two.",
+      "definitions": "The finite type of size two indexes the pair. Two equal finite index sets make each matrix square over the complex numbers.",
+      "dependencies": "The local predicate uses the Mathlib types for natural numbers, finite indices, complex numbers and square matrices.",
+      "hypotheses": "The universal lower bound assumes a positive integer bond dimension. The existential witness has positive dimension four.",
+      "nonvacuity": "The matrix type allows arbitrary complex entries at every positive size before the trace conditions are imposed.",
+      "quantifiers": "For each dimension and matrix pair, the same function of the binary letter is used at every site and on every word.",
+      "scope_and_credit": "Definition Two on page four is due to Petr Klimov, Richik Sengupta and Jacob Biamonte and describes the representation model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant words, repeated letters and every cyclic shift all belong to the sixty-four-word domain.",
+      "clause": "ordered-trace-for-every-word",
+      "conclusion": "For each binary word, the amplitude is the trace of the product of its six selected matrices in word order.",
+      "definitions": "The list enumerates sites in index order. Its product is the ordered matrix product to which ordinary matrix trace is applied.",
+      "dependencies": "The list product and matrix trace from Mathlib express the trace rule of Equation Five.",
+      "hypotheses": "At each site the letter selects one of the same two square matrices with the chosen dimension.",
+      "nonvacuity": "The word type has sixty-four members, including the six distinct positions of a unique letter one.",
+      "quantifiers": "For a fixed matrix pair the predicate ranges over every function from the six site indices to the two letters.",
+      "scope_and_credit": "The wordwise periodic trace rule comes from Definition Two and Equation Five on page four of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero word, the all-one word and every word with at least two occurrences of one fall in the zero branch.",
+      "clause": "normalized-amplitudes",
+      "conclusion": "The required trace is the reciprocal of the square root of six for weight one and complex zero for every other weight.",
+      "definitions": "The reciprocal of the real square root of six is cast to the complex numbers for comparison with the trace.",
+      "dependencies": "The target uses finite index summation and the real square root from Mathlib, specialized to six sites.",
+      "hypotheses": "The letter values are zero or one, so their finite sum equals one exactly when the word has a single letter one.",
+      "nonvacuity": "The six words of weight one have a nonzero required amplitude because the real square root of six is positive.",
+      "quantifiers": "For every binary word of length six, the sum of the six natural letter values selects the amplitude branch.",
+      "scope_and_credit": "Definitions Three and Four and Equations Seven and Eight on page five give the normalized amplitudes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The requested witness has size exactly four. Its trace conditions include the weight-one words and the all-zero word.",
+      "clause": "dimension-four-attainment",
+      "conclusion": "Attainment puts four in the set of admissible sizes whose minimum is defined in Definition Five.",
+      "definitions": "The witness maps the two letters to square complex matrices with both index sets of size four.",
+      "dependencies": "Theorem One in the source establishes this obligation at six sites. The target states it using the local representation predicate.",
+      "hypotheses": "The witness has dimension four and must meet the normalized periodic trace rule on all six sites.",
+      "nonvacuity": "The normalized W-state has nonzero amplitudes, and the original Theorem One provides a concrete four-dimensional representation.",
+      "quantifiers": "The first conjunct asks for a pair of complex matrices of size four that satisfies the trace identity for every word.",
+      "scope_and_credit": "Klimov, Sengupta and Biamonte give attainment in Theorem One. The last sentence of their Problem Four asks for equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A representing pair at size one, two or three would violate the lower bound. Size four satisfies the numerical inequality.",
+      "clause": "universal-lower-bound",
+      "conclusion": "Every representing pair has dimension at least four. With attainment this fixes the minimum exactly.",
+      "definitions": "Each pair is tested by the same complete normalized six-site periodic representation predicate as the existence conjunct.",
+      "dependencies": "The target uses the local trace predicate and natural-number order. Table Two records the unresolved size-three case.",
+      "hypotheses": "Positivity is the only numerical premise. The implication assumes the selected pair satisfies the trace rule on every word.",
+      "nonvacuity": "The first conjunct supplies attainment. The lower bound covers every admissible pair at each smaller positive size.",
+      "quantifiers": "The second conjunct quantifies over each positive integer dimension and each pair of complex matrices at that dimension.",
+      "scope_and_credit": "Problem Four on page seventeen explicitly asks this six-site question. The fixed team declaration addresses the universal question using seven sites.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f3b98afde59e8cb956ae4dee6dbd26b7d3a6db81e08f5863976857c2412e8ba",
+  "repository": "lean4human/L4H-20261211-042803-4E5A-MinimumBondDimensionOfSixQubitWState",
+  "reviewer_operation": "site-review-uYXb4XV2RagfwHIgy_wTyKZlWEj19AVUR8yy1PvT-Uc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed source asks whether the least representing size at six qubits is four. The formalization retains attainment and the lower bound, the original complex matrix domain, common matrices at all sites, periodic ordered trace, normalization and all sixty-four binary words. Theorem One gives the attainable size and Table Two identifies the open case at size three.",
+  "source_digest": "b63518f7c8f341a2d6b2cd5233bffe8917fa9b372a0728589b04b0b40c7dfa86",
+  "target_id": "proposition"
+}
