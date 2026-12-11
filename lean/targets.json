@@ -24,6 +24,30 @@
           "value": "判定这一等式即可确定一对三阶复矩阵能否通过周期边界的迹公式再现归一化六比特 W 态的全部六十四个振幅。"
         }
       },
+      "review": {
+        "boundary_cases": "Weight one gives the nonzero normalized amplitude. Every other weight gives zero. Positive dimensions below four are included in the lower bound.",
+        "correspondence": {
+          "conclusion": "There is a representing pair at size four, and every representing pair at any positive size has size at least four.",
+          "correspondence": "The Lean predicate evaluates the trace on every binary word using the same ordered list of six matrices. Its two conjuncts express attainment and the lower bound.",
+          "definitions": "Definitions Two through Five identify the periodic trace representation, the normalized W-state, its required amplitudes and the least representing size.",
+          "hypotheses": "Fix six sites and use one pair of unrestricted complex square matrices at all sites. The matrix size ranges over positive integers.",
+          "reviewer": "site-review-uYXb4XV2RagfwHIgy_wTyKZlWEj19AVUR8yy1PvT-Uc",
+          "scope": "The scope is the expressly posed six-qubit subquestion. The same paragraph asks a separate universal question about the minimum at all orders.",
+          "source_statement": "Section Four, page seventeen, the final sentence of Problem Four asks whether the minimum bond dimension at six qubits equals four."
+        },
+        "dependencies": "The trace and finite sum are Mathlib operations. The source uses Definitions Two through Five, Equations Five, Seven and Eight, and Theorem One for the upper bound.",
+        "domains": "The variables range over positive bond dimensions, pairs of square matrices with complex entries and binary words of length six.",
+        "evidence": {
+          "audit_sha256": "7f2b60e08db25a25dd2170a61893bd22fea41809b220f62782b9871048e3bc84",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f3b98afde59e8cb956ae4dee6dbd26b7d3a6db81e08f5863976857c2412e8ba"
+        },
+        "nonvacuity": "The existence conjunct requires an actual pair at size four. Six words have nonzero required amplitude, and Theorem One gives attainment.",
+        "preparer": "site-publication-a0f2f7c9ab05b921113cb10cd971f2bd013ac619",
+        "reviewer": "site-review-uYXb4XV2RagfwHIgy_wTyKZlWEj19AVUR8yy1PvT-Uc",
+        "source_sha256": "b63518f7c8f341a2d6b2cd5233bffe8917fa9b372a0728589b04b0b40c7dfa86",
+        "target_digest": "b2790189df7ab56feaf0b528fe59bff66dfdba00fb08992116565ecd62d45977"
+      },
       "source": {
         "authors": [
           "Petr Klimov",
@@ -36,7 +60,7 @@
         "revision": "a0f2f7c9ab05b921113cb10cd971f2bd013ac619",
         "sha256": "b63518f7c8f341a2d6b2cd5233bffe8917fa9b372a0728589b04b0b40c7dfa86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2790189df7ab56feaf0b528fe59bff66dfdba00fb08992116565ecd62d45977"
     }
   }
