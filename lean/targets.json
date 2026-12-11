@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042803-4E5A-MinimumBondDimensionOfSixQubitWState",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d(6)$ be the minimum bond dimension among translation-invariant matrix product state representations of the normalized six-qubit W-state with periodic boundary conditions. Is $d(6)=4$? Equivalently, does such a representation exist with bond dimension four, and does every such representation have bond dimension at least four?",
+          "title": "Minimum periodic bond dimension of the six-qubit W-state",
+          "value": "Settling the equality determines whether two complex matrices of size three can reproduce all sixty-four amplitudes of the normalized six-qubit W-state through the periodic trace formula."
+        },
+        "zh": {
+          "statement": "设 $d(6)$ 为归一化的六比特 W 态在周期边界条件下的平移不变矩阵乘积态表示的最小键维数。是否有 $d(6)=4$？等价地，是否存在键维数为四的这种表示，并且每个这种表示的键维数都至少为四？",
+          "title": "六比特 W 态在周期边界条件下的最小键维数",
+          "value": "判定这一等式即可确定一对三阶复矩阵能否通过周期边界的迹公式再现归一化六比特 W 态的全部六十四个振幅。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Klimov",
+          "Richik Sengupta",
+          "Jacob Biamonte"
+        ],
+        "locator": "Section Four, page seventeen, the final sentence of Problem Four, following Table Two.",
+        "path": "README.md",
+        "prior_credit": "Klimov, Sengupta and Biamonte give a bond-dimension-four representation in Theorem One. Their Table Two reports three or four as the possible minimum for the six-qubit W-state.",
+        "revision": "a0f2f7c9ab05b921113cb10cd971f2bd013ac619",
+        "sha256": "b63518f7c8f341a2d6b2cd5233bffe8917fa9b372a0728589b04b0b40c7dfa86"
+      },
+      "state": "preparing",
+      "target_digest": "b2790189df7ab56feaf0b528fe59bff66dfdba00fb08992116565ecd62d45977"
+    }
+  }
 }
